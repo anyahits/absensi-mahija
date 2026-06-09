@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Absensi Mahija",
+    "slug": "absensi-mahija",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "absensimahija",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Aplikasi memerlukan lokasi Anda untuk memvalidasi absensi di area kantor."
+      }
+    },
+    "android": {
+      "package": "org.mahija.absensi",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0f172a"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Aplikasi memerlukan lokasi Anda untuk memvalidasi absensi di area kantor."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "http://10.0.2.2:4000",
+      "eas": {
+        "projectId": "3c4de7e2-7344-43a6-8107-c35e0e18b8a7"
+      }
+    }
+  }
+}
