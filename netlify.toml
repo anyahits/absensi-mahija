@@ -1,0 +1,15 @@
+# Netlify config (alternative to Vercel) for the admin web app.
+# Deploys the admin/ subdirectory of this monorepo.
+[build]
+  base = "admin"
+  command = "npm run build"
+  publish = "admin/dist"
+
+# SPA fallback so React Router deep links don't 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Set VITE_API_BASE_URL in Netlify UI (Site settings → Environment variables)
+# to your deployed backend URL, e.g. https://absensi-mahija-backend.onrender.com

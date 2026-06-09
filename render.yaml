@@ -1,0 +1,44 @@
+# Render Blueprint for the Absensi Mahija backend.
+# In the Render dashboard: New → Blueprint → connect this repo. Render reads this
+# file and creates the service. Secrets (sync:false) are entered in the dashboard.
+services:
+  - type: web
+    name: absensi-mahija-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Auto-generated strong secret (you don't need to set this).
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      # ── Secrets: set these in the Render dashboard (Environment tab) ──
+      - key: GOOGLE_SHEETS_SPREADSHEET_ID
+        sync: false
+      # Paste the FULL service-account JSON on one line.
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      # Comma-separated allowed origins = your deployed admin URL(s).
+      # e.g. https://absensi-mahija-admin.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      # ── Attendance defaults (safe to keep) ──
+      - key: DEFAULT_OFFICE_RADIUS_METER
+        value: "30"
+      - key: DEFAULT_MAX_GPS_ACCURACY_METER
+        value: "50"
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Jakarta
+      - key: DEFAULT_WORK_START
+        value: "09:00"
+      - key: DEFAULT_WORK_END
+        value: "17:00"
+      - key: DEFAULT_LATE_TOLERANCE_MINUTES
+        value: "15"

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets — NEVER commit
+.env
+.env.local
+**/.env
+**/.env.local
+backend/service-account.json
+**/service-account.json
+
+# Google service-account key files (any name) — keep these OUT of git.
+# Tip: store keys in a /secrets folder, or reference them via env vars.
+secrets/
+*service-account*.json
+*serviceaccount*.json
+*-*.iam.gserviceaccount.com.json
+absenmhj-*.json
+# GCP keys are typically named <project>-<12hexchars>.json:
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+
+# Build output
+dist/
+admin/dist/
+mobile/dist/
+mobile/.expo/
+web-build/
+
+# Misc
+*.log
+.DS_Store
